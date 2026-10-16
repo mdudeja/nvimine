@@ -14,7 +14,7 @@ local root_markers = {
 }
 
 vim.lsp.config("typescript-language-server", {
-    init_options = { hostInfo = 'neovim' },
+    init_options = { hostInfo = 'neovim', preferences = { maximumHoverLength = 100000 } },
     cmd = { "typescript-language-server", "--stdio" },
     filetypes = {
         "javascript",

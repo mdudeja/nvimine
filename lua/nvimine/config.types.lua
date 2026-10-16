@@ -48,6 +48,8 @@
 ---@field ts_autotag nvimine.config.plugin_config?
 --- JSON/YAML schemas; used by the jsonls and yamlls LSP servers
 ---@field schemastore nvimine.config.plugin_config?
+--- Peek definitions/references/types in a floating window
+---@field glance nvimine.config.plugin_config?
 
 ---@class nvimine.config
 --- Enables or disables nvimine. If disabled, nvimine will not do anything.

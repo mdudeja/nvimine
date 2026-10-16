@@ -45,6 +45,7 @@ M.default_plugins = {
   guess_indent = { enabled = true },
   ts_autotag = { enabled = true },
   schemastore = { enabled = true },
+  glance = { enabled = true },
 }
 
 ---@type nvimine.config

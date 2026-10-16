@@ -18,6 +18,13 @@ local onAttachGenerator = function(language)
         map("n", "<leader>lai", function() Snacks.picker.lsp_incoming_calls() end, opts "C[a]lls Incoming")
         map("n", "<leader>lao", function() Snacks.picker.lsp_outgoing_calls() end, opts "C[a]lls Outgoing")
         map("n", "<F2>", vim.lsp.buf.rename, opts "Rename symbol")
+        map("n", "K", function()
+            vim.lsp.buf.hover({
+                border = "rounded",
+                max_width = math.floor(vim.o.columns * 0.7),
+                max_height = math.floor(vim.o.lines * 0.6),
+            })
+        end, opts "Hover")
 
         map("n", "<leader>lws", function() Snacks.picker.lsp_workspace_folders() end, opts "Show workspace folders")
 
