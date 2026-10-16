@@ -1,7 +1,7 @@
 local mergedConfig, enabled = require("nvimine").get_plugin_config "gitsigns"
 
 if not enabled then
-  return
+  return {}
 end
 
 return {

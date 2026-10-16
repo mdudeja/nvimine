@@ -1,7 +1,7 @@
 local _, enabled = require("nvimine").get_plugin_config "schemastore"
 
 if not enabled then
-  return
+  return {}
 end
 
 -- Loaded on require by the jsonls / yamlls server configs

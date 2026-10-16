@@ -1,7 +1,7 @@
 local merged_opts, enabled = require("nvimine").get_plugin_config "grug_far"
 
 if not enabled then
-  return
+  return {}
 end
 
 -- Prefill the files filter with the current buffer's extension

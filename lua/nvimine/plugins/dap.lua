@@ -1,7 +1,7 @@
 local merged_opts, enabled = require("nvimine").get_plugin_config "dap"
 
 if not enabled then
-  return
+  return {}
 end
 
 local function mason_path(...)
