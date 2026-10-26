@@ -32,6 +32,10 @@ local onAttachGenerator = function(language)
             map("n", "<leader>lg", "<cmd>LspTypescriptGoToSourceDefinition<CR>", opts "Go to source definition")
         end
 
+        if language == "eslint" then
+            map("n", "<leader>le", "<cmd>LspEslintFixAll<CR>", opts "ESLint fix all")
+        end
+
         if language == "python" then
             map("n", "<leader>lo", "<cmd>LspPyrightOrganizeImports<CR>", opts "Organize imports")
         end

@@ -9,6 +9,7 @@ M.default_lsp_servers = {
   rust_analyzer = { enabled = true, mason_name = "rust-analyzer" },
   pyright = { enabled = true, mason_name = "pyright" },
   ts_ls = { enabled = true, mason_name = "typescript-language-server" },
+  eslint = { enabled = true, mason_name = "eslint-lsp" },
   copilot_ls = { enabled = true, mason_name = "copilot-language-server" },
   jsonls = { enabled = true, mason_name = "json-lsp" },
   yamlls = { enabled = true, mason_name = "yaml-language-server" },

@@ -9,6 +9,8 @@
 ---@field rust_analyzer nvimine.config.lsp_config?
 ---@field pyright nvimine.config.lsp_config?
 ---@field ts_ls nvimine.config.lsp_config?
+--- Attaches only in projects with an ESLint config file
+---@field eslint nvimine.config.lsp_config?
 ---@field copilot_ls nvimine.config.lsp_config?
 ---@field jsonls nvimine.config.lsp_config?
 ---@field yamlls nvimine.config.lsp_config?
