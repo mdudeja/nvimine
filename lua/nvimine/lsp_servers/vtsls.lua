@@ -83,8 +83,10 @@ vim.lsp.config("vtsls", {
     settings = {
         complete_function_calls = true,
         vtsls = {
-            -- Use the project's own TypeScript when it has one
-            autoUseWorkspaceTsdk = true,
+            -- Use the bundled TypeScript, not the project's: expandable hover and
+            -- js/ts.hover.maximumLength need TypeScript 5.9+.
+            -- :LspTypescriptSelectVersion switches per session.
+            autoUseWorkspaceTsdk = false,
             enableMoveToFileCodeAction = true,
             experimental = {
                 completion = { enableServerSideFuzzyMatch = true },
@@ -108,6 +110,18 @@ vim.lsp.config("vtsls", {
         end,
     },
     on_attach = function(client, bufnr)
+        -- vtsls only sends js/ts.hover.maximumLength to tsserver on its first
+        -- LSP feature request. ts-expand-hover talks to tsserver directly, so
+        -- until then hovers are truncated and can't be expanded.
+        client:exec_cmd({
+            command = "typescript.tsserverRequest",
+            title = "Configure hover length",
+            arguments = {
+                "configure",
+                { preferences = { maximumHoverLength = vim.tbl_get(client.settings, "js/ts", "hover", "maximumLength") } },
+            },
+        }, { bufnr = bufnr })
+
         vim.api.nvim_buf_create_user_command(bufnr, "LspTypescriptSourceAction", function()
             local source_actions = vim.tbl_filter(function(action)
                 return vim.startswith(action, "source.")
