@@ -8,7 +8,7 @@ M.default_lsp_servers = {
   lua_ls = { enabled = true, mason_name = "lua-language-server" },
   rust_analyzer = { enabled = true, mason_name = "rust-analyzer" },
   pyright = { enabled = true, mason_name = "pyright" },
-  ts_ls = { enabled = true, mason_name = "typescript-language-server" },
+  vtsls = { enabled = true, mason_name = "vtsls" },
   eslint = { enabled = true, mason_name = "eslint-lsp" },
   copilot_ls = { enabled = true, mason_name = "copilot-language-server" },
   jsonls = { enabled = true, mason_name = "json-lsp" },
@@ -47,6 +47,7 @@ M.default_plugins = {
   ts_autotag = { enabled = true },
   schemastore = { enabled = true },
   glance = { enabled = true },
+  ts_expand_hover = { enabled = true },
 }
 
 ---@type nvimine.config

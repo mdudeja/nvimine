@@ -8,7 +8,7 @@
 ---@field lua_ls nvimine.config.lsp_config?
 ---@field rust_analyzer nvimine.config.lsp_config?
 ---@field pyright nvimine.config.lsp_config?
----@field ts_ls nvimine.config.lsp_config?
+---@field vtsls nvimine.config.lsp_config?
 --- Attaches only in projects with an ESLint config file
 ---@field eslint nvimine.config.lsp_config?
 ---@field copilot_ls nvimine.config.lsp_config?
@@ -52,6 +52,8 @@
 ---@field schemastore nvimine.config.plugin_config?
 --- Peek definitions/references/types in a floating window
 ---@field glance nvimine.config.plugin_config?
+--- Expandable TypeScript hover (K, then +/-); requires the vtsls LSP server
+---@field ts_expand_hover nvimine.config.plugin_config?
 
 ---@class nvimine.config
 --- Enables or disables nvimine. If disabled, nvimine will not do anything.

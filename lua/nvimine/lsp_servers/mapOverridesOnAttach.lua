@@ -19,6 +19,14 @@ local onAttachGenerator = function(language)
         map("n", "<leader>lao", function() Snacks.picker.lsp_outgoing_calls() end, opts "C[a]lls Outgoing")
         map("n", "<F2>", vim.lsp.buf.rename, opts "Rename symbol")
         map("n", "K", function()
+            -- Expandable TypeScript hover (+/- to expand/collapse types)
+            if #vim.lsp.get_clients({ bufnr = bufnr, name = "vtsls" }) > 0 then
+                local ok, ts_expand_hover = pcall(require, "ts_expand_hover")
+                if ok then
+                    return ts_expand_hover.hover()
+                end
+            end
+
             vim.lsp.buf.hover({
                 border = "rounded",
                 max_width = math.floor(vim.o.columns * 0.7),
