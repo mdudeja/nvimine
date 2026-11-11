@@ -50,6 +50,7 @@ M.default_plugins = {
   glance = { enabled = true },
   ts_expand_hover = { enabled = true },
   render_markdown = { enabled = true },
+  oklch_color_picker = { enabled = true },
 }
 
 ---@type nvimine.config

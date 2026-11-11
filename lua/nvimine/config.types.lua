@@ -57,6 +57,8 @@
 ---@field ts_expand_hover nvimine.config.plugin_config?
 --- In-buffer markdown rendering (headings, code blocks, tables, checkboxes, callouts)
 ---@field render_markdown nvimine.config.plugin_config?
+--- Color highlighting and a graphical OKLCH picker (<leader>v); requires Neovim 0.12+
+---@field oklch_color_picker nvimine.config.plugin_config?
 
 ---@class nvimine.config
 --- Enables or disables nvimine. If disabled, nvimine will not do anything.
