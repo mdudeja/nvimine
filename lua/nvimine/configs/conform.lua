@@ -9,7 +9,8 @@ return {
         javascriptreact = { "prettierd", "prettier", stop_after_first = true },
         json = { "prettierd", "prettier", stop_after_first = true },
         yaml = { "prettierd", "prettier", stop_after_first = true },
-        markdown = { "prettierd", "prettier", stop_after_first = true },
+        -- Prettier formats, then markdownlint fixes what it can (the rest shows as nvim-lint diagnostics)
+        markdown = { "prettierd", "markdownlint-cli2" },
         python = { "ruff", "black", stop_after_first = true },
         rust = { "rustfmt", "black", stop_after_first = true },
     },
