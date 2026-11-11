@@ -25,31 +25,44 @@ return {
     sources = {
       -- Explorer filters live on its picker source, not the top-level `explorer`.
       explorer = {
-        hidden = true,  -- dotfiles
+        hidden = true, -- dotfiles
         ignored = true, -- gitignored (e.g. .agentic/)
         actions = {
           -- Open the file manager with the item highlighted (falls back to opening its folder).
           reveal_in_file_manager = function(_, item)
-            if not item then return end
+            if not item then
+              return
+            end
             local uri = vim.uri_from_fname(item.file)
             vim.system({
-              "dbus-send", "--session", "--dest=org.freedesktop.FileManager1", "--type=method_call",
-              "/org/freedesktop/FileManager1", "org.freedesktop.FileManager1.ShowItems",
-              "array:string:" .. uri, "string:",
+              "dbus-send",
+              "--session",
+              "--dest=org.freedesktop.FileManager1",
+              "--type=method_call",
+              "/org/freedesktop/FileManager1",
+              "org.freedesktop.FileManager1.ShowItems",
+              "array:string:" .. uri,
+              "string:",
             }, {}, function(res)
               if res.code ~= 0 then
-                vim.schedule(function() vim.ui.open(vim.fn.fnamemodify(item.file, ":h")) end)
+                vim.schedule(function()
+                  vim.ui.open(vim.fn.fnamemodify(item.file, ":h"))
+                end)
               end
             end)
           end,
           copy_relative_path = function(_, item)
-            if not item then return end
+            if not item then
+              return
+            end
             local p = vim.fn.fnamemodify(item.file, ":.")
             vim.fn.setreg("+", p)
             Snacks.notify.info("Copied " .. p)
           end,
           copy_file_name = function(_, item)
-            if not item then return end
+            if not item then
+              return
+            end
             local p = vim.fn.fnamemodify(item.file, ":t")
             vim.fn.setreg("+", p)
             Snacks.notify.info("Copied " .. p)

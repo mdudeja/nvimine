@@ -23,18 +23,18 @@ local function setup_adapters(dap)
   }
   for _, ft in ipairs { "rust", "c", "cpp" } do
     dap.configurations[ft] = dap.configurations[ft]
-      or {
-        {
-          name = "Launch executable",
-          type = "codelldb",
-          request = "launch",
-          program = function()
-            return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/target/debug/", "file")
-          end,
-          cwd = "${workspaceFolder}",
-          stopOnEntry = false,
-        },
-      }
+        or {
+          {
+            name = "Launch executable",
+            type = "codelldb",
+            request = "launch",
+            program = function()
+              return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/target/debug/", "file")
+            end,
+            cwd = "${workspaceFolder}",
+            stopOnEntry = false,
+          },
+        }
   end
 
   -- JavaScript / TypeScript (node)
@@ -46,24 +46,35 @@ local function setup_adapters(dap)
   }
   for _, ft in ipairs { "javascript", "typescript", "javascriptreact", "typescriptreact" } do
     dap.configurations[ft] = dap.configurations[ft]
-      or {
-        {
-          type = "pwa-node",
-          request = "launch",
-          name = "Launch current file (node)",
-          program = "${file}",
-          cwd = "${workspaceFolder}",
-        },
-        {
-          type = "pwa-node",
-          request = "attach",
-          name = "Attach to process",
-          processId = function()
-            return require("dap.utils").pick_process()
-          end,
-          cwd = "${workspaceFolder}",
-        },
-      }
+        or {
+          {
+            type = "pwa-node",
+            request = "launch",
+            name = "Launch current file (node)",
+            program = "${file}",
+            cwd = "${workspaceFolder}",
+          },
+          {
+            type = "pwa-node",
+            request = "launch",
+            name = "Launch via bun (package.json script)",
+            runtimeExecutable = "bun",
+            runtimeArgs = function()
+              return { "run", vim.fn.input "Script: " }
+            end,
+            cwd = "${workspaceFolder}",
+            console = "integratedTerminal",
+          },
+          {
+            type = "pwa-node",
+            request = "attach",
+            name = "Attach to process",
+            processId = function()
+              return require("dap.utils").pick_process()
+            end,
+            cwd = "${workspaceFolder}",
+          },
+        }
   end
 end
 
@@ -78,9 +89,9 @@ return {
   "mfussenegger/nvim-dap",
   commit = "cfa2d58f4537aca6ca83e2de1a0d9f1491121264",
   dependencies = {
-    { "igorlfs/nvim-dap-view", commit = "e766b3d8acef97e7e8b29f7f421aa4977b9978e1" },
+    { "igorlfs/nvim-dap-view",           commit = "e766b3d8acef97e7e8b29f7f421aa4977b9978e1" },
     { "theHamsta/nvim-dap-virtual-text", commit = "fbdb48c2ed45f4a8293d0d483f7730d24467ccb6" },
-    { "mfussenegger/nvim-dap-python", commit = "1808458eba2b18f178f990e01376941a42c7f93b" },
+    { "mfussenegger/nvim-dap-python",    commit = "1808458eba2b18f178f990e01376941a42c7f93b" },
   },
   opts = merged_opts or {},
   keys = {
@@ -99,16 +110,16 @@ return {
       end,
       desc = "Logpoint",
     },
-    { "<leader>dc", dap_call "continue", desc = "Run / Continue" },
-    { "<leader>dC", dap_call "run_to_cursor", desc = "Run to Cursor" },
-    { "<leader>dl", dap_call "run_last", desc = "Run Last" },
-    { "<leader>di", dap_call "step_into", desc = "Step Into" },
-    { "<leader>do", dap_call "step_over", desc = "Step Over" },
-    { "<leader>dO", dap_call "step_out", desc = "Step Out" },
-    { "<leader>dj", dap_call "down", desc = "Down (stack frame)" },
-    { "<leader>dk", dap_call "up", desc = "Up (stack frame)" },
-    { "<leader>dp", dap_call "pause", desc = "Pause" },
-    { "<leader>dt", dap_call "terminate", desc = "Terminate" },
+    { "<leader>dc", dap_call "continue",          desc = "Run / Continue" },
+    { "<leader>dC", dap_call "run_to_cursor",     desc = "Run to Cursor" },
+    { "<leader>dl", dap_call "run_last",          desc = "Run Last" },
+    { "<leader>di", dap_call "step_into",         desc = "Step Into" },
+    { "<leader>do", dap_call "step_over",         desc = "Step Over" },
+    { "<leader>dO", dap_call "step_out",          desc = "Step Out" },
+    { "<leader>dj", dap_call "down",              desc = "Down (stack frame)" },
+    { "<leader>dk", dap_call "up",                desc = "Up (stack frame)" },
+    { "<leader>dp", dap_call "pause",             desc = "Pause" },
+    { "<leader>dt", dap_call "terminate",         desc = "Terminate" },
     { "<leader>dx", dap_call "clear_breakpoints", desc = "Clear All Breakpoints" },
     {
       "<leader>dr",
@@ -132,22 +143,22 @@ return {
       mode = { "n", "x" },
       desc = "Evaluate Expression",
     },
-    { "<F5>", dap_call "continue", desc = "Debug: Continue" },
-    { "<F9>", dap_call "toggle_breakpoint", desc = "Debug: Toggle Breakpoint" },
-    { "<F10>", dap_call "step_over", desc = "Debug: Step Over" },
-    { "<F11>", dap_call "step_into", desc = "Debug: Step Into" },
-    { "<F12>", dap_call "step_out", desc = "Debug: Step Out" },
+    { "<F5>",  dap_call "continue",          desc = "Debug: Continue" },
+    { "<F9>",  dap_call "toggle_breakpoint", desc = "Debug: Toggle Breakpoint" },
+    { "<F10>", dap_call "step_over",         desc = "Debug: Step Over" },
+    { "<F11>", dap_call "step_into",         desc = "Debug: Step Into" },
+    { "<F12>", dap_call "step_out",          desc = "Debug: Step Out" },
   },
   config = function(_, opts)
     local dap = require "dap"
 
     vim.api.nvim_set_hl(0, "DapStoppedLine", { default = true, link = "Visual" })
     local signs = {
-      DapBreakpoint = { "", "DiagnosticError" },
-      DapBreakpointCondition = { "", "DiagnosticWarn" },
-      DapLogPoint = { "", "DiagnosticInfo" },
-      DapStopped = { "󰁕", "DiagnosticWarn", "DapStoppedLine" },
-      DapBreakpointRejected = { "", "DiagnosticError" },
+      DapBreakpoint = { "●", "DiagnosticError" },
+      DapBreakpointCondition = { "◆", "DiagnosticWarn" },
+      DapLogPoint = { "◆", "DiagnosticInfo" },
+      DapStopped = { "▶", "DiagnosticWarn", "DapStoppedLine" },
+      DapBreakpointRejected = { "○", "DiagnosticError" },
     }
     for name, sign in pairs(signs) do
       vim.fn.sign_define(name, { text = sign[1], texthl = sign[2], linehl = sign[3], numhl = sign[3] })
