@@ -6,6 +6,6 @@ end
 
 return {
     "neovim/nvim-lspconfig",
-    commit = "c59fc922f718fa055f69f5f3bc888f23211571eb",
+    commit = "77b7432d4770d23b277d37923e5a08a442d8bb07",
     event = "User FilePost"
 }

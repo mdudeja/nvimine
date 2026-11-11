@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+# Report how far each commit-pinned plugin in lua/nvimine/plugins is behind upstream.
+#
+# Usage: scripts/check-pins [-v] [-a DAYS] [-j JOBS] [owner/repo ...]
+#   -v        list the fix/feat/breaking commits since each pin
+#   -a DAYS   minimum age of a suggested bump commit (default 14)
+#   -j JOBS   parallel fetches (default 8)
+#   repo...   only check these repos
+#
+# Repos are cached as blobless bare clones in ${XDG_CACHE_HOME:-~/.cache}/nvimine-pins.
+# Pins are compared against the repo's default branch.
+
+set -euo pipefail
+
+verbose=0
+min_age=14
+jobs=8
+while getopts "va:j:h" opt; do
+    case $opt in
+        v) verbose=1 ;;
+        a) min_age=$OPTARG ;;
+        j) jobs=$OPTARG ;;
+        *) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    esac
+done
+shift $((OPTIND - 1))
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+cache=${XDG_CACHE_HOME:-$HOME/.cache}/nvimine-pins
+mkdir -p "$cache"
+
+# "owner/repo<TAB>sha<TAB>file" for every `commit = "..."`, paired with the closest preceding repo string
+list_pins() {
+    awk '
+        {
+            line = $0
+            while (match(line, /"[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+"|commit *= *"[0-9a-f]{40}"/)) {
+                tok = substr(line, RSTART, RLENGTH)
+                line = substr(line, RSTART + RLENGTH)
+                if (tok ~ /^commit/) {
+                    gsub(/^commit *= *"|"$/, "", tok)
+                    if (repo != "") print repo "\t" tok "\t" FILENAME
+                } else {
+                    gsub(/"/, "", tok)
+                    repo = tok
+                }
+            }
+        }
+        ENDFILE { repo = "" }
+    ' "$root"/lua/nvimine/plugins/*.lua
+}
+
+check_one() {
+    local repo=$1 sha=$2 file=$3
+    local dir="$cache/${repo//\//_}.git"
+
+    if [[ -d $dir ]]; then
+        git -C "$dir" fetch -q --filter=blob:none origin '+refs/heads/*:refs/heads/*' 2>/dev/null ||
+            { printf '%s\tFETCH FAILED\n' "$repo"; return; }
+        git -C "$dir" remote set-head origin -a >/dev/null 2>&1 || true
+    else
+        git clone -q --bare --filter=blob:none "https://github.com/$repo" "$dir" 2>/dev/null ||
+            { printf '%s\tCLONE FAILED\n' "$repo"; return; }
+    fi
+
+    local g=(git -C "$dir")
+    if ! "${g[@]}" cat-file -e "$sha^{commit}" 2>/dev/null; then
+        printf '%s\tPIN NOT FOUND (%s)\n' "$repo" "${sha:0:7}"
+        return
+    fi
+    if ! "${g[@]}" merge-base --is-ancestor "$sha" HEAD; then
+        printf '%s\tPIN NOT ON %s\n' "$repo" "$("${g[@]}" symbolic-ref --short HEAD)"
+        return
+    fi
+
+    local behind fixes breaking suggest="-"
+    behind=$("${g[@]}" rev-list --count "$sha..HEAD")
+    if ((behind == 0)); then
+        printf '%s\tup to date\n' "$repo"
+        return
+    fi
+
+    fixes=$("${g[@]}" log --format=%s "$sha..HEAD" | grep -ciE '^fix' || true)
+    breaking=$("${g[@]}" log --format=%B "$sha..HEAD" | grep -cE '^[a-z]+(\([^)]*\))?!:|BREAKING' || true)
+
+    local cutoff candidate
+    cutoff=$(date -d "-$min_age days" +%Y-%m-%dT00:00)
+    candidate=$("${g[@]}" log -1 --first-parent --before="$cutoff" --format=%H HEAD)
+    if [[ -n $candidate && $candidate != "$sha" ]] && "${g[@]}" merge-base --is-ancestor "$sha" "$candidate"; then
+        suggest="$candidate ($("${g[@]}" log -1 --format=%cs "$candidate"))"
+    fi
+
+    printf '%s\tbehind %s (fixes %s, breaking %s)\tpinned %s\tsuggest %s\t%s\n' \
+        "$repo" "$behind" "$fixes" "$breaking" "$("${g[@]}" log -1 --format=%cs "$sha")" "$suggest" "${file#"$root"/}"
+
+    if ((verbose)); then
+        "${g[@]}" log --format='    %cs %h %s' "$sha..HEAD" | grep -E '    \S+ \S+ (fix|feat|perf|revert)|!:|BREAKING' || true
+    fi
+}
+
+pins=$(list_pins)
+if (($#)); then
+    pins=$(printf '%s\n' "$pins" | grep -F -f <(printf '%s\t\n' "$@") || true)
+fi
+[[ -n $pins ]] || { echo "No pinned plugins found." >&2; exit 1; }
+
+export -f check_one
+export cache root verbose min_age
+# Output order follows completion order; -v keeps each repo's block together
+printf '%s\n' "$pins" | xargs -P "$jobs" -d '\n' -I{} bash -c 'IFS=$'"'"'\t'"'"' read -r r s f <<<"$1"; out=$(check_one "$r" "$s" "$f"); printf "%s\n" "$out"' _ {} |
+    if ((verbose)); then cat; else sort | column -t -s $'\t'; fi

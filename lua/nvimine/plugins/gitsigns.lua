@@ -6,7 +6,7 @@ end
 
 return {
   "lewis6991/gitsigns.nvim",
-  commit = "851a051e2bd2caba97e23314c68d69f1b1cf5d19",
+  commit = "d4854fa9a94b5c8b37dd209fb4a19e98e764186f",
   event = "User FilePost",
   opts = mergedConfig or {},
   config = function(_, options)

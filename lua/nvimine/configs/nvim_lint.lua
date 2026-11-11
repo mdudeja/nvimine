@@ -6,6 +6,7 @@ return {
     sh = { "shellcheck" },
     bash = { "shellcheck" },
     dockerfile = { "hadolint" },
+    markdown = { "markdownlint-cli2" },
   },
   -- A linter only runs when its condition passes for the buffer
   conditions = {},

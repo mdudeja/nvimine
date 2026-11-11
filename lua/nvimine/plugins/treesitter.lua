@@ -7,7 +7,7 @@ end
 return {
     "nvim-treesitter/nvim-treesitter",
     branch = "main",
-    commit = "1a4f47b03dfe92d28de7d5654c67327ef008c9e6",
+    commit = "a2f694478be07f89c2d03cc17858a8745a400c4b",
     lazy = false,
     event = { "BufReadPost", "BufNewFile" },
     cmd = { "TSInstall", "TSBufEnable", "TSBufDisable", "TSModuleInfo" },

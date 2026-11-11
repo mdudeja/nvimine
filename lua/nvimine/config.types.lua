@@ -14,6 +14,7 @@
 ---@field copilot_ls nvimine.config.lsp_config?
 ---@field jsonls nvimine.config.lsp_config?
 ---@field yamlls nvimine.config.lsp_config?
+---@field marksman nvimine.config.lsp_config?
 
 ---@class nvimine.config.plugin_config
 ---@field enabled boolean
@@ -54,6 +55,8 @@
 ---@field glance nvimine.config.plugin_config?
 --- Expandable TypeScript hover (K, then +/-); requires the vtsls LSP server
 ---@field ts_expand_hover nvimine.config.plugin_config?
+--- In-buffer markdown rendering (headings, code blocks, tables, checkboxes, callouts)
+---@field render_markdown nvimine.config.plugin_config?
 
 ---@class nvimine.config
 --- Enables or disables nvimine. If disabled, nvimine will not do anything.

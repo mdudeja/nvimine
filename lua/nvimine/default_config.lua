@@ -13,6 +13,7 @@ M.default_lsp_servers = {
   copilot_ls = { enabled = true, mason_name = "copilot-language-server" },
   jsonls = { enabled = true, mason_name = "json-lsp" },
   yamlls = { enabled = true, mason_name = "yaml-language-server" },
+  marksman = { enabled = true, mason_name = "marksman" },
 }
 
 ---@type nvimine.config.plugins
@@ -48,6 +49,7 @@ M.default_plugins = {
   schemastore = { enabled = true },
   glance = { enabled = true },
   ts_expand_hover = { enabled = true },
+  render_markdown = { enabled = true },
 }
 
 ---@type nvimine.config

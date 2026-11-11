@@ -8,6 +8,8 @@ return {
         "json",
         "lua",
         "luadoc",
+        "markdown",
+        "markdown_inline",
         "python",
         "rust",
         "typescript",
