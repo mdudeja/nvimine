@@ -1,5 +1,5 @@
 return {
-  -- Names double as Mason package names (installed by mason-tool-installer)
+  -- Names are nvim-lint linter names; mason-tool-installer maps them to Mason packages
   -- JS/TS is linted by the eslint LSP server (lsp_servers/eslint.lua)
   linters_by_ft = {
     python = { "ruff" },

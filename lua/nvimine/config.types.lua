@@ -15,6 +15,7 @@
 ---@field jsonls nvimine.config.lsp_config?
 ---@field yamlls nvimine.config.lsp_config?
 ---@field marksman nvimine.config.lsp_config?
+---@field gopls nvimine.config.lsp_config?
 
 ---@class nvimine.config.plugin_config
 ---@field enabled boolean

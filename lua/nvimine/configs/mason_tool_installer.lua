@@ -50,7 +50,12 @@ local function get_enabled_lsp_servers()
     return servers
 end
 
--- Linters from nvim-lint (names match Mason package names)
+-- nvim-lint linter names that differ from their Mason package names
+local lint_to_mason = {
+    golangcilint = "golangci-lint",
+}
+
+-- Linters from nvim-lint, as Mason package names
 local function get_linters_from_nvim_lint()
     local lint_opts, lint_enabled = require("nvimine").get_plugin_config("nvim_lint")
 
@@ -61,7 +66,7 @@ local function get_linters_from_nvim_lint()
     local linters = {}
     for _, linter_list in pairs(lint_opts.linters_by_ft) do
         for _, linter in ipairs(linter_list) do
-            table.insert(linters, linter)
+            table.insert(linters, lint_to_mason[linter] or linter)
         end
     end
 

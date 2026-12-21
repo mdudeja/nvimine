@@ -14,6 +14,7 @@ M.default_lsp_servers = {
   jsonls = { enabled = true, mason_name = "json-lsp" },
   yamlls = { enabled = true, mason_name = "yaml-language-server" },
   marksman = { enabled = true, mason_name = "marksman" },
+  gopls = { enabled = true, mason_name = "gopls" },
 }
 
 ---@type nvimine.config.plugins

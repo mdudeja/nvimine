@@ -13,6 +13,7 @@ return {
         markdown = { "prettierd", "markdownlint-cli2" },
         python = { "ruff", "black", stop_after_first = true },
         rust = { "rustfmt", "black", stop_after_first = true },
+        go = { "goimports", "gofumpt", stop_after_first = false },
     },
     format_on_save = {
         timeout_ms = 2000,
