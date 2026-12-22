@@ -1,5 +1,5 @@
 local function reload_workspace(bufnr)
-    local clients = vim.lsp.get_clients { bufnr = bufnr, name = 'rust_analyzer' }
+    local clients = vim.lsp.get_clients { bufnr = bufnr, name = 'rust-analyzer' }
     for _, client in ipairs(clients) do
         vim.notify 'Reloading Cargo Workspace'
         ---@diagnostic disable-next-line:param-type-mismatch
@@ -23,7 +23,7 @@ local function is_library(fname)
 
     for _, item in ipairs { toolchains, registry, git_registry } do
         if vim.fs.relpath(item, fname) then
-            local clients = vim.lsp.get_clients { name = 'rust_analyzer' }
+            local clients = vim.lsp.get_clients { name = 'rust-analyzer' }
             return #clients > 0 and clients[#clients].config.root_dir or nil
         end
     end
@@ -47,7 +47,8 @@ local settings = {
         cargo = {
             allFeatures = true,
         },
-        checkOnSave = {
+        checkOnSave = true,
+        check = {
             command = "clippy",
         },
     },
